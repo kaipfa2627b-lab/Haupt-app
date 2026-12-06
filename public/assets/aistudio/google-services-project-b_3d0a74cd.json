@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "831711859468",
+    "project_id": "schulordner-ai-2dce9",
+    "storage_bucket": "schulordner-ai-2dce9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831711859468:android:acfe080e1ad340d2276f29",
+        "android_client_info": {
+          "package_name": "com.example.schulordnerai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAYf2Es-v_m1Xc3J836mDYYhctyXmTMB4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

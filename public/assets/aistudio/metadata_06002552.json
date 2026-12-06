@@ -1,0 +1,8 @@
+{
+  "name": "Skoolz",
+  "description": "Betriebssystem-Launcher mit PIN-geschütztem Schulmodus (Flugmodus-Prinzip), einzelnen App- und Funktionsfreigaben sowie integriertem SchulOrdner AI Lernworkspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

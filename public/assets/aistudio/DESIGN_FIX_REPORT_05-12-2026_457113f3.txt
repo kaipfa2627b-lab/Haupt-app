@@ -1,0 +1,27 @@
+SCHULORDNER AI – DESIGN-FIX 05.12.2026
+
+WICHTIGE KORREKTUR:
+Die vorherige "Design"-ZIP enthielt im Android-Hauptprojekt bereits die alte Navy/Cyan-Palette.
+Die damalige Änderung war deshalb optisch kaum bzw. nicht sichtbar. Das wurde jetzt direkt an den
+tatsächlich gestarteten Android-Compose-Dateien korrigiert.
+
+Sichtbar neues Erscheinungsbild:
+- festes dunkles Theme (unabhängig vom hellen/dunklen Android-Systemmodus)
+- nahezu schwarzer violett-blauer App-Hintergrund
+- violette Primäraktionen
+- türkisfarbene Sekundäraktionen und Hervorhebungen
+- neue Karten-/Oberflächenfarben und stärkere Rundungen
+- Intro, Dashboard, Schulordner, Pflegias, Lernstatistik, Schulplaner,
+  Präsentationen, Lernwerkzeuge und Cloud-Bildschirme auf dieselbe Palette umgestellt.
+
+Geänderte Hauptdateien:
+- app/src/main/java/com/example/schulordnerai/ui/theme/Theme.kt
+- app/src/main/java/com/example/schulordnerai/IntroGate.kt
+- app/src/main/java/com/example/schulordnerai/ui/screens/DashboardScreen.kt
+- app/src/main/java/com/example/schulordnerai/ui/screens/BinderScreen.kt
+- app/src/main/java/com/example/schulordnerai/ui/screens/PflegiasLibraryScreen.kt
+- LearningStatsScreen.kt, SchoolPlannerScreen.kt, PresentationScreen.kt
+- LearningToolsScreen.kt, CloudAccountScreen.kt, CloudDocumentsScreen.kt
+
+Es wurden keine Funktionsdateien oder Datenbestände absichtlich entfernt.
+Build und Laufzeittest müssen noch in Android Studio erfolgen.

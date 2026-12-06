@@ -1,0 +1,14 @@
+SchulOrdnerAI – Änderung am Scan-Speicherablauf
+
+Änderung:
+- Beim Speichern eines gescannten Schulbuch-/Arbeitsblatt-Fotos wird das Originalbild zusätzlich zu Firebase Storage hochgeladen, sofern in der Tablet-App ein Firebase-Konto angemeldet ist.
+- Der Storage-Pfad ist benutzerbezogen: users/{uid}/scans/{scanId}/original.jpg.
+- Nach erfolgreichem Upload wird ein Firestore-Dokument unter users/{uid}/documents/{scanId} angelegt. Es enthält imageUrls, Fach, erkannten Text und sourceDevice=tablet.
+- Das bisherige lokale Speichern auf dem Gerät bleibt bestehen. Ohne Anmeldung funktioniert der lokale Ablauf weiterhin.
+- Firebase-Konfiguration und Sicherheitsregeln wurden nicht geändert.
+
+Wichtig:
+- Diese ZIP basiert auf der hochgeladenen Projektversion SchulOrdnerAI (6).zip.
+- In dieser Version heißt die Schaltfläche im Scan-Ergebnis „Im Schulbuch speichern“; ein Button „Weiter“ ist im Quellcode nicht enthalten.
+- Ein Android-Build konnte in dieser Umgebung nicht ausgeführt werden, weil Gradle 9.6.0 heruntergeladen werden müsste und hier kein Zugriff auf services.gradle.org besteht.
+- Bitte in Android Studio öffnen, Gradle-Synchronisierung ausführen und die App auf dem Gerät testen. Der Upload wird nur bei bestehender Anmeldung ausgeführt.

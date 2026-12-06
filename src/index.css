@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sk-canvas: #f5f6f8;
+  --sk-surface: #ffffff;
+  --sk-surface-muted: #eceff2;
+  --sk-text: #18181b;
+  --sk-text-muted: #52525b;
+  --sk-border: rgba(24, 24, 27, 0.1);
+  --sk-accent: #0f766e;
+  --sk-accent-hover: #115e59;
+  --sk-accent-soft: #ccfbf1;
+  --sk-accent-light: #14b8a6;
+  --sk-bezel: #27272a;
+  --sk-watch-face: #141518;
+  --sk-glow-1: rgba(15, 118, 110, 0.08);
+  --sk-glow-2: rgba(101, 163, 13, 0.06);
+}
+
+.dark {
+  --sk-canvas: #111214;
+  --sk-surface: #181a1e;
+  --sk-surface-muted: #22252a;
+  --sk-text: #f4f4f5;
+  --sk-text-muted: #a1a1aa;
+  --sk-border: rgba(255, 255, 255, 0.1);
+  --sk-bezel: #27272a;
+  --sk-watch-face: #0d0e10;
+}
+
+@layer base {
+  html {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  }
+
+  body {
+    background-color: var(--sk-canvas);
+    color: var(--sk-text);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+.font-mono-tabular {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified Cross-Device Atmospheric Smoked-Glass Shell (0% Dark Blue) */
+.skoolz-shell {
+  background:
+    radial-gradient(960px 520px at 8% -4%, var(--sk-glow-1), transparent 62%),
+    radial-gradient(880px 540px at 94% 6%, var(--sk-glow-2), transparent 64%),
+    linear-gradient(180deg, var(--sk-canvas) 0%, var(--sk-surface-muted) 100%);
+  color: var(--sk-text);
+}
+
+.dark .skoolz-shell {
+  background-color: var(--sk-canvas);
+  background-image:
+    linear-gradient(180deg, rgba(16, 17, 19, 0.72) 0%, rgba(15, 16, 18, 0.88) 100%),
+    radial-gradient(900px 540px at 14% 8%, var(--sk-glow-1), transparent 65%),
+    url('/src/assets/images/smoked_glass_architecture_bg_1796552421916.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--sk-text);
+}
+
+.liquid-glass {
+  background: color-mix(in srgb, var(--sk-surface) 88%, transparent);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid var(--sk-border);
+  box-shadow:
+    0 16px 38px -14px rgba(24, 24, 27, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .liquid-glass {
+  background: linear-gradient(
+    152deg,
+    rgba(42, 44, 49, 0.56) 0%,
+    rgba(22, 23, 27, 0.68) 100%
+  );
+  backdrop-filter: blur(30px) saturate(145%);
+  -webkit-backdrop-filter: blur(30px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 52px -18px rgba(0, 0, 0, 0.74),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.smoked-subcard {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(24, 24, 27, 0.08);
+}
+
+.dark .smoked-subcard {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 14px 30px -14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ruler-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(24, 24, 27, 0.22) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+.dark .ruler-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.24) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+.liquid-dock {
+  background: color-mix(in srgb, var(--sk-surface) 76%, transparent);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid color-mix(in srgb, var(--sk-border) 85%, rgba(255, 255, 255, 0.45));
+  box-shadow:
+    0 20px 44px -12px rgba(24, 24, 27, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.dark .liquid-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 38, 43, 0.72) 0%,
+    rgba(20, 21, 25, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 22px 48px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+}
+
+.glass-app-tile {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--sk-surface) 96%, transparent) 0%,
+    color-mix(in srgb, var(--sk-surface-muted) 88%, transparent) 100%
+  );
+  border: 1px solid var(--sk-border);
+  box-shadow:
+    0 10px 24px -10px rgba(24, 24, 27, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .glass-app-tile {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 14px 30px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Classic Physical School Binder Spine & Rings */
+.binder-spine-texture {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 24, 27, 0.09) 0%,
+    rgba(24, 24, 27, 0.02) 40%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  border-right: 1px solid rgba(24, 24, 27, 0.08);
+}
+
+.dark .binder-spine-texture {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.binder-ring {
+  width: 24px;
+  height: 11px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #f4f4f5 0%, #a1a1aa 48%, #52525b 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Binder Page Flip */
+@keyframes pageFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-6deg) translateX(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) translateX(0);
+  }
+}
+
+.page-flip-in {
+  animation: pageFlipIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tutorialEnter3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateY(14px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateY(0) scale(1);
+  }
+}
+
+.tutorial-3d-enter {
+  animation: tutorialEnter3D 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tutorialStepFlip3D {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(4deg) translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+  }
+}
+
+.tutorial-step-flip-3d {
+  animation: tutorialStepFlip3D 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D Perspective & Card/Book Flip Utilities */
+.perspective-stage {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.book-gutter-left {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 24, 27, 0) 82%,
+    rgba(24, 24, 27, 0.08) 96%,
+    rgba(24, 24, 27, 0.16) 100%
+  );
+}
+
+.dark .book-gutter-left {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 80%,
+    rgba(0, 0, 0, 0.35) 96%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.book-gutter-right {
+  background: linear-gradient(
+    270deg,
+    rgba(24, 24, 27, 0) 84%,
+    rgba(24, 24, 27, 0.06) 96%,
+    rgba(24, 24, 27, 0.14) 100%
+  );
+}
+
+.dark .book-gutter-right {
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0) 82%,
+    rgba(0, 0, 0, 0.32) 96%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+.book-pages-stack {
+  box-shadow:
+    3px 0 0 0 rgba(228, 228, 231, 0.95),
+    4px 0 0 0 rgba(212, 212, 216, 0.85),
+    7px 0 0 0 rgba(244, 244, 245, 0.95),
+    8px 0 0 0 rgba(212, 212, 216, 0.85),
+    11px 0 18px -6px rgba(24, 24, 27, 0.22);
+}
+
+.dark .book-pages-stack {
+  box-shadow:
+    3px 0 0 0 rgba(39, 39, 42, 0.95),
+    4px 0 0 0 rgba(63, 63, 70, 0.7),
+    7px 0 0 0 rgba(30, 30, 34, 0.95),
+    8px 0 0 0 rgba(63, 63, 70, 0.7),
+    11px 0 22px -6px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

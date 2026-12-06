@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #f6f9fc;
+    color: #0f1e2e;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(21, 101, 160, 0.22);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(21, 101, 160, 0.4);
+  }
+}
+
+@keyframes tutorialCardIn3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(18deg) rotateY(-10deg) translateY(28px) translateZ(-60px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0) translateZ(0) scale(1);
+  }
+}
+
+@keyframes tutorialStepFlip3D {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-16deg) translateY(10px) translateZ(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0) translateZ(0);
+  }
+}
+
+@keyframes tutorialPrismFloat3D {
+  0%,
+  100% {
+    transform: translateY(0px) rotateX(8deg) rotateY(-10deg) rotateZ(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotateX(-6deg) rotateY(12deg) rotateZ(2deg);
+  }
+}
+
+@keyframes tutorialOrbitRing3D {
+  0% {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes tutorialShadowPulse {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleX(0.78);
+    opacity: 0.25;
+  }
+}
+
+.tutorial-3d-enter {
+  animation: tutorialCardIn3D 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tutorial-step-flip-3d {
+  animation: tutorialStepFlip3D 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tutorial-prism-float {
+  transform-style: preserve-3d;
+  animation: tutorialPrismFloat3D 4.2s ease-in-out infinite;
+}
+
+.tutorial-orbit-ring {
+  animation: tutorialOrbitRing3D 7s linear infinite;
+}
+
+.tutorial-floor-shadow {
+  animation: tutorialShadowPulse 4.2s ease-in-out infinite;
+}
+
+/* Skoolz Liquid Signature premium visual system */
+.skoolz-shell {
+  --skoolz-accent: #8b5cf6;
+  --skoolz-cyan: #22d3ee;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(139,92,246,.16), transparent 34%),
+    radial-gradient(ellipse at 88% 14%, rgba(34,211,238,.15), transparent 32%),
+    radial-gradient(ellipse at 70% 100%, rgba(236,72,153,.10), transparent 38%),
+    #f5f4fb;
+  color: #202033;
+  transition: background .35s ease, color .35s ease;
+}
+.skoolz-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .35;
+  background-image: radial-gradient(rgba(139,92,246,.22) .7px, transparent .7px);
+  background-size: 19px 19px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+.skoolz-mark {
+  display:grid; place-items:center; width:44px; height:44px; border-radius:16px;
+  color:white; font-size:25px; font-weight:900; letter-spacing:-2px;
+  background: linear-gradient(135deg,#8b5cf6 0%,#6366f1 42%,#22d3ee 100%);
+  box-shadow: 0 8px 22px rgba(99,102,241,.32), inset 0 1px 1px rgba(255,255,255,.55);
+}
+.skoolz-mark span { color:#a5f3fc; }
+.skoolz-shell aside, .skoolz-shell header, .skoolz-shell footer {
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+.skoolz-shell aside { background:rgba(255,255,255,.72)!important; border-color:rgba(139,92,246,.14)!important; }
+.skoolz-shell header { border-color:rgba(139,92,246,.16)!important; }
+.skoolz-shell main, .skoolz-shell [class*="rounded-2xl"][class*="bg-white"] {
+  box-shadow: 0 12px 34px rgba(70,55,120,.055);
+}
+.skoolz-shell button { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.skoolz-shell button:hover { transform: translateY(-1px); }
+.skoolz-shell button:active { transform: translateY(0) scale(.985); }
+.skoolz-shell.skoolz-dark {
+  color:#f1efff;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(139,92,246,.25), transparent 34%),
+    radial-gradient(ellipse at 88% 14%, rgba(34,211,238,.16), transparent 32%),
+    radial-gradient(ellipse at 70% 100%, rgba(236,72,153,.12), transparent 38%),
+    #11101c;
+}
+.skoolz-dark aside, .skoolz-dark header, .skoolz-dark footer,
+.skoolz-dark [class*="bg-white"], .skoolz-dark [class*="bg-[#F6F9FC]"],
+.skoolz-dark [class*="bg-[#EDF3F9]"], .skoolz-dark [class*="bg-[#EDF5FC]"] {
+  background-color:rgba(35,31,53,.82)!important;
+  color:#f1efff!important;
+  border-color:rgba(180,160,255,.18)!important;
+}
+.skoolz-dark [class*="text-[#0F1E2E]"], .skoolz-dark [class*="text-[#1"] { color:#f1efff!important; }
+.skoolz-dark [class*="text-[#64748B]"] { color:#b7b2cc!important; }
+.skoolz-dark [class*="border-[#E4ECF5]"] { border-color:rgba(180,160,255,.18)!important; }
+.skoolz-dark input, .skoolz-dark textarea { color:#f1efff!important; }
+.skoolz-dark .skoolz-mark { box-shadow:0 8px 26px rgba(139,92,246,.38),inset 0 1px 1px rgba(255,255,255,.55); }
+@media (prefers-reduced-motion: reduce) { .skoolz-shell *, .skoolz-shell *::before { transition:none!important; animation:none!important; } }

@@ -1,0 +1,6 @@
+{
+  "name": "Skoolz OS",
+  "description": "Digitales Schul- & Lernbetriebssystem mit BONE_31 Intro, interaktivem 5-Charaktere-Tutorial, CE-Schulordner, Pflegias Bibliothek, Dateimanager, Handy- & Watch-Sync, Spickzettel-Modus, PowerPoint-Export und Gemini KI-Tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

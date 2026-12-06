@@ -1,0 +1,22 @@
+SKOOLZ – Reparaturstand
+======================
+
+Änderungen in dieser Version:
+1. LauncherNotificationListener.kt:
+   - Compose-Zustand für Aktualisierung auf intValue umgestellt (ohne fehlerhaften Delegate).
+   - LazyColumn-Items-Aufruf auf die Liste selbst umgestellt.
+   - benötigten Compose-Imports ergänzt.
+2. Veraltete, nicht verwendete Duplikat-Datei
+   app/src/main/java/com/example/schulordnerai/ui/screens/CloudDocumentsScreen.kt
+   entfernt. Die aktive Cloud-Dokumentenansicht liegt unter
+   app/src/main/java/com/example/schulordnerai/CloudDocumentsScreen.kt.
+   Die SupabaseFileStorage-Implementierung mit listFiles, uploadBytes,
+   download und CloudFile bleibt erhalten.
+3. Firebase-/Android-Paketkennung wurde nicht geändert.
+
+WICHTIG:
+Ein Android-Gradle-Build konnte in dieser Ausführungsumgebung nicht erfolgreich
+gestartet werden. Die Änderungen sind daher noch nicht als erfolgreich gebaut
+oder auf einem Gerät getestet bestätigt. Bitte in Android Studio öffnen und
+Build > Make Project bzw. :app:assembleDebug ausführen. Falls weitere Fehler
+erscheinen, das neue vollständige Build-Protokoll bereitstellen.

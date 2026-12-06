@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Skoolz</string>
+    <!-- Firebase Console > Authentication > Sign-in method > Google: Web client ID -->
+    <string name="google_web_client_id" translatable="false">811833720220-lsbkb70qj6sogjpi7m69208kdcte0bp4.apps.googleusercontent.com</string>
+</resources>

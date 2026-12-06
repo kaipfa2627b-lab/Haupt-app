@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Skoolz Phone</string>
+    <!-- Dieselbe Web-Client-ID wie in app/src/main/res/values/strings.xml eintragen. -->
+    <string name="google_web_client_id" translatable="false">811833720220-lsbkb70qj6sogjpi7m69208kdcte0bp4.apps.googleusercontent.com</string>
+</resources>

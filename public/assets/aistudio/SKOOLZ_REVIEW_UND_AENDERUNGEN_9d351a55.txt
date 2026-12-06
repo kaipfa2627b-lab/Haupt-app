@@ -1,0 +1,26 @@
+SKOOLZ – TECHNISCHER REVIEW / ÄNDERUNGEN
+======================================
+
+Durchgeführt:
+- Projektarchiv geöffnet und Quellstruktur geprüft.
+- 7 Tutorial-Schritte gefunden: Begrüßung, Klinge, Joint, Feuerzeug, Bong, Ratte, Finale.
+- Charakterbilder für Team und Ratte sind im Projektarchiv vorhanden.
+- API-Routen im Express-Server gefunden: Health, Chat, Lernkarten, Tutorial-Q&A, TTS, Scanner, Folien, Suche.
+- Tutorial-Audioablauf verbessert:
+  * Browser-TTS spricht einen kompletten Charakter-Abschnitt jetzt in EINEM Utterance statt Satz für Satz.
+  * Dadurch entfallen die künstlichen Abbrüche/Neustarts zwischen den Sätzen.
+  * Satzmarkierung wird – soweit der Browser onboundary liefert – anhand der gesprochenen Zeichenposition aktualisiert.
+  * Fallback-Stimme bleibt deutsch und nutzt begrenzte, natürlichere Pitch-/Rate-Werte.
+- Gemini-TTS-Stil um klare Aussprache, zusammenhängenden Take, weiche Übergänge und kurze natürliche Atempausen ergänzt.
+- TTS-Cache-Key enthält jetzt auch den Sprechstil, damit verschiedene Stilvarianten nicht denselben Audio-Cache-Eintrag verwenden.
+- Q&A-Sprachausgabe nutzt denselben zusammenhängenden Browser-TTS-Fallback.
+
+Nicht als bestanden behauptet:
+- TypeScript-Lint/Build konnte nicht vollständig laufen, da die Projektabhängigkeiten (node_modules, insbesondere vite/client) in dieser Umgebung fehlen.
+- Android-APK-Build konnte nicht ausgeführt werden, da Android SDK nicht eingerichtet ist und keine lokale Gradle-Installation verfügbar ist.
+- Live-Gemini-TTS-Qualität und API-Kontingent konnten ohne gültigen GEMINI_API_KEY und Live-Dienst nicht getestet werden.
+- Ein vollständiger Funktions-Test jeder Kamera-, Firebase-, Supabase-, Wear-OS- und Geräteberechtigung erfordert echte Geräte/verbundene Dienste.
+
+Wichtig:
+- Das ist eine Quellcode-Verbesserung und statische Prüfung, keine zertifizierte vollständige QA.
+- Für eine echte APK muss das Projekt lokal in Android Studio mit Android SDK gebaut und anschließend auf Smartphone und Watch getestet werden.

@@ -1,0 +1,35 @@
+SKOOLZ – Bearbeitungs- und Prüfbericht
+======================================
+
+Übernommener Stand: Skoolz-repariert(1).zip
+
+Durchgeführte Anpassungen:
+1. Sichtbare Android-App-Bezeichnung auf „Skoolz“ vereinheitlicht.
+2. Phone-Begleit-App auf „Skoolz Phone“ umbenannt.
+3. Wear-Begleit-App auf „Skoolz Watch“ umbenannt.
+4. Android-Launcher-/Benachrichtigungsbeschriftungen auf Skoolz angepasst.
+5. Web-Paketname und Projektmetadaten auf „skoolz“ / „Skoolz“ angepasst.
+6. Gradle-Wrapper-Skript als ausführbar markiert.
+7. Firebase applicationId, namespace und Paketnamen absichtlich beibehalten,
+   damit vorhandene Firebase-/Google-Anmeldungszuordnungen nicht brechen.
+
+Vorhandene Reparaturen aus dem übergebenen Projekt:
+- LauncherNotificationListener: Compose-Zustand und LazyColumn-Importe angepasst.
+- Veraltete doppelte CloudDocumentsScreen-Datei entfernt.
+- Aktive Supabase-Storage-Implementierung vorhanden.
+
+Prüfungen:
+- Alle JSON-Dateien erfolgreich geparst.
+- Alle XML-Dateien erfolgreich geparst.
+- Android-Buildversuch gestartet, aber nicht abgeschlossen:
+  Gradle Wrapper konnte Gradle 9.6.0 nicht herunterladen, weil diese
+  Ausführungsumgebung keinen Netzwerkzugriff auf services.gradle.org hat.
+- In dieser Umgebung ist kein Android SDK installiert.
+
+Daher wurde KEINE APK als erfolgreich gebaut oder getestet ausgegeben.
+Für die APK muss das Projekt in Android Studio mit installiertem Android SDK
+und erreichbarem Gradle-Repository gebaut werden:
+:app:assembleDebug
+
+Ausgabe:
+app/build/outputs/apk/debug/app-debug.apk

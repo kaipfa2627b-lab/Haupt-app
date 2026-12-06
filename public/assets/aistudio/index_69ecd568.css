@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: #f1f6fb;
+    color: #0f1e2e;
+  }
+
+  .dark body {
+    background-color: #070d1a;
+    color: #eef4fb;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(21, 101, 160, 0.24);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(21, 101, 160, 0.45);
+  }
+}
+
+@keyframes skoolzBootReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tutorialCardIn3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(8deg) rotateY(-4deg) translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes tutorialStepFlip3D {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-8deg) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes binderPageFlip {
+  0% {
+    opacity: 0.45;
+    transform: perspective(1000px) rotateY(-4deg) translateX(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) translateX(0);
+  }
+}
+
+@keyframes voiceWaveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.skoolz-boot-reveal {
+  animation: skoolzBootReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tutorial-3d-enter {
+  animation: tutorialCardIn3D 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tutorial-step-flip-3d {
+  animation: tutorialStepFlip3D 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.binder-page-flip {
+  animation: binderPageFlip 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.voice-wave-bar {
+  animation: voiceWaveBar 0.72s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Skoolz Liquid Signature adaptive canvas & frosted glass surfaces */
+.skoolz-shell {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 10% 4%, rgba(21, 101, 160, 0.14), transparent 38%),
+    radial-gradient(ellipse at 88% 10%, rgba(14, 165, 233, 0.12), transparent 36%),
+    radial-gradient(ellipse at 50% 96%, rgba(99, 102, 241, 0.06), transparent 44%),
+    #f1f6fb;
+  color: #0f1e2e;
+}
+
+.dark .skoolz-shell {
+  background:
+    radial-gradient(ellipse at 12% 6%, rgba(56, 189, 248, 0.15), transparent 38%),
+    radial-gradient(ellipse at 88% 12%, rgba(99, 102, 241, 0.14), transparent 36%),
+    radial-gradient(ellipse at 45% 95%, rgba(21, 101, 160, 0.12), transparent 42%),
+    #070d1a;
+  color: #eef4fb;
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 10px 28px -12px rgba(15, 30, 46, 0.12);
+}
+
+.dark .liquid-glass {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 16px 36px -14px rgba(2, 6, 23, 0.65);
+}
+
+.liquid-glass-subtle {
+  background: rgba(246, 249, 252, 0.82);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.dark .liquid-glass-subtle {
+  background: rgba(30, 41, 59, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.binder-spine-texture {
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(255, 255, 255, 0.14) 35%, rgba(0, 0, 0, 0.12) 100%);
+}
+
+.binder-ring {
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 48%, #475569 100%);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.skoolz-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #1565a0 0%, #0284c7 100%);
+}
+
+.skoolz-mark span {
+  color: #bae6fd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
